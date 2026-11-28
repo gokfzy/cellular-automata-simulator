@@ -1,4 +1,4 @@
-package io.github.gokfzy.example.lifegame;
+package io.github.gokfzy;
 
 import io.github.gokfzy.core.Memory;
 import io.github.gokfzy.gui.Demo;

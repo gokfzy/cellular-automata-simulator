@@ -5,16 +5,41 @@
     <groupId>io.github.gokfzy</groupId>
     <artifactId>cellular-automata-simulator</artifactId>
     <version>1.0.0</version>
-    <packaging>jar</packaging>
-
+    <packaging>pom</packaging>
 
     <name>Cellular Automata Simulator</name>
     <description>This is a 2D cellular automaton simulation library.</description>
     <url>https://github.com/gokfzy/cellular-automata-simulator</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>gokfzy</id>
+            <name>Gokfzy</name>
+            <url>https://github.com/gokfzy</url>
+        </developer>
+    </developers>
+
+    <modules>
+        <module>core</module>
+        <module>examples</module>
+    </modules>
+
+    <scm>
+        <connection>scm:git:git://github.com/gokfzy/cellular-automata-simulator.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/gokfzy/cellular-automata-simulator.git</developerConnection>
+        <url>https://github.com/gokfzy/cellular-automata-simulator</url>
+    </scm>
+
     <properties>
-        <maven.compiler.source>27</maven.compiler.source>
-        <maven.compiler.target>27</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -23,21 +48,38 @@
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
             <version>24.0.1</version>
-            <scope>compile</scope>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.11.0</version>
+                <extensions>true</extensions>
                 <configuration>
-                    <source>27</source>
-                    <target>27</target>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>false</autoPublish>
+                    <waitUntil>validated</waitUntil>
+                    <waitMaxTime>3600</waitMaxTime>
+                    <excludeArtifacts>
+                        <excludeArtifact>examples</excludeArtifact>
+                        <excludeArtifact>lifegame</excludeArtifact>
+                    </excludeArtifacts>
                 </configuration>
             </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
+            </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
@@ -49,19 +91,19 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.3</version>
+                <version>3.11.2</version>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
+                        <goals><goal>jar</goal></goals>
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
