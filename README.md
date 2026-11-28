@@ -1,4 +1,4 @@
-# Awesome Utils
+# Cellular Automata Simulator
 
 This is a 2D cellular automation simulator library.
 

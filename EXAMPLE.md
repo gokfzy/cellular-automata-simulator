@@ -43,6 +43,7 @@ public class lifeGameRun extends Run<lifeGameData> {
         Memory<lifeGameData> snapshot = memory.copy();
         for (Cell<lifeGameData> cell : memory) {
             next.set(updateCell(cell, snapshot));
+            // At the same time, the cells in its neighbourhood must also be updated
             for (Cell<lifeGameData> neighborCell : snapshot.getNeighborCells(cell.pos(), NeighborhoodType.MOORE)) {
                 next.set(updateCell(neighborCell, snapshot));
             }
