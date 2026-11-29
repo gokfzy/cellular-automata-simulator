@@ -14,11 +14,12 @@ import org.jetbrains.annotations.NotNull;
 import java.awt.*;
 
 // Data that can exist in two states: 'Survival' or 'Death'.
-public record myData(boolean isSurvival) implements Data<lifeGameData> {
+public record lifeGameData(boolean isSurvival) implements Data<lifeGameData> {
     public static lifeGameData of(boolean isSurvival) { return new lifeGameData(isSurvival); }
     // The default is 'Death'.
     @Override
     public @NotNull lifeGameData empty() { return new lifeGameData(false); }
+    // Integration with the demo.
     @Override
     public Color getColor() { return isSurvival ? Color.BLACK : Color.WHITE; }
     @Override
@@ -31,7 +32,7 @@ Next, you need to subclass the `Run` class to define the update rules:
 import io.github.gokfzy.core.Memory;
 import io.github.gokfzy.core.cell.Cell;
 import io.github.gokfzy.core.enums.NeighborhoodType;
-import io.github.gokfzy.run.Run;
+import io.github.gokfzy.core.run.Run;
 
 // Updated Rules for Game of Life.
 public class lifeGameRun extends Run<lifeGameData> {
@@ -39,11 +40,12 @@ public class lifeGameRun extends Run<lifeGameData> {
 
     @Override
     public void update() {
+        // You need to pass data.empty().
         Memory<lifeGameData> next = new Memory<>(lifeGameData.of(false));
         Memory<lifeGameData> snapshot = memory.copy();
         for (Cell<lifeGameData> cell : memory) {
             next.set(updateCell(cell, snapshot));
-            // At the same time, the cells in its neighbourhood must also be updated
+            // At the same time, the cells in its neighbourhood must also be updated.
             for (Cell<lifeGameData> neighborCell : snapshot.getNeighborCells(cell.pos(), NeighborhoodType.MOORE)) {
                 next.set(updateCell(neighborCell, snapshot));
             }
@@ -69,8 +71,8 @@ public class lifeGameRun extends Run<lifeGameData> {
 Finally, define a Main class and run:
 ```java
 import io.github.gokfzy.core.Memory;
+import io.github.gokfzy.core.run.Run;
 import io.github.gokfzy.gui.Demo;
-import io.github.gokfzy.run.Run;
 
 public class lifeGameMain {
     public static void main(String[] args) {

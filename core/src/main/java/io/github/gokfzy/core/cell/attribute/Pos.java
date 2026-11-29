@@ -18,6 +18,7 @@ public record Pos(BigInteger x, BigInteger y) {
      * @param x a <code>BigInteger</code>
      * @param y a <code>BigInteger</code>
      * @return A Pos object.
+     * @since 1.0.0
      */
     public static Pos of(BigInteger x, BigInteger y) { return new Pos(x, y); }
 
@@ -25,6 +26,7 @@ public record Pos(BigInteger x, BigInteger y) {
      * Returns a new Pos object with a modified x-coordinate.
      * @param x The x-coordinate to be added.
      * @return A new Pos object with a modified x-coordinate.
+     * @since 1.0.0
      */
     public Pos addX(BigInteger x) { return Pos.of(this.x.add(x), y); }
 
@@ -32,6 +34,7 @@ public record Pos(BigInteger x, BigInteger y) {
      * Returns a new Pos object with a modified y-coordinate.
      * @param y The y-coordinate to be added.
      * @return A new Pos object with a modified y-coordinate.
+     * @since 1.0.0
      */
     public Pos addY(BigInteger y) {
         return Pos.of(x, this.y.add(y));
@@ -41,6 +44,7 @@ public record Pos(BigInteger x, BigInteger y) {
      * Returns a list of the coordinates of other cells within the specified <code>NeighborhoodType</code>.
      * @param type The <code>NeighborhoodType</code>.
      * @return a list of the coordinates of other cells within the specified <code>NeighborhoodType</code>.
+     * @since 1.0.0
      */
     public List<Pos> getNeighborCoordinates(NeighborhoodType type) {
         return switch (type) {

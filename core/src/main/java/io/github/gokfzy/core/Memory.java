@@ -24,7 +24,8 @@ public final class Memory<D extends Data<D>> implements Iterable<Cell<D>> {
     private final D emptyData;
 
     /**
-     * Creates a new, empty memory.
+     * Creates a new, empty <code>Memory</code>.
+     * @since 1.0.0
      * @param emptyData It is usually<code>data.empty()</code>
      */
     public Memory(D emptyData) {
@@ -34,6 +35,7 @@ public final class Memory<D extends Data<D>> implements Iterable<Cell<D>> {
 
     /**
      * Creates a new memory using data from an existing memory.
+     * @since 1.0.0
      * @param memory Existing memory.
      */
     public Memory(Memory<D> memory) {
@@ -43,6 +45,7 @@ public final class Memory<D extends Data<D>> implements Iterable<Cell<D>> {
 
     /**
      * Returns the data corresponding to these coordinates.
+     * @since 1.0.0
      * @param pos A <code>Pos</code>
      * @return The data corresponding to these coordinates.
      */
@@ -53,6 +56,7 @@ public final class Memory<D extends Data<D>> implements Iterable<Cell<D>> {
 
     /**
      * Sets a cell.
+     * @since 1.0.0
      * @param cell The cell to be set.
      */
     public void set(Cell<D> cell) {
@@ -72,18 +76,21 @@ public final class Memory<D extends Data<D>> implements Iterable<Cell<D>> {
 
     /**
      * Returns a new memory using the data from this.
+     * @since 1.0.0
      * @return a new memory using the data from this.
      */
     public Memory<D> copy() { return new Memory<>(this); }
 
     /**
      * Copy data from a Memory to itself.
+     * @since 1.0.0
      * @param memory A <code>Memory</code>.
      */
     public void copyFrom(Memory<D> memory) { setBlockMap(memory.getBlockMap()); }
 
     /**
      * Return to the cell within the neighbourhood.
+     * @since 1.0.0
      * @param pos Centre coordinates.
      * @param type A <code>NeighborhoodType</code>.
      * @return The cell within the neighbourhood.

@@ -2,7 +2,7 @@ package io.github.gokfzy;
 
 import io.github.gokfzy.core.Memory;
 import io.github.gokfzy.gui.Demo;
-import io.github.gokfzy.run.Run;
+import io.github.gokfzy.core.run.Run;
 
 public class lifeGameMain {
     public static void main(String[] args) {

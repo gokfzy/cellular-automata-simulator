@@ -3,7 +3,7 @@ package io.github.gokfzy;
 import io.github.gokfzy.core.Memory;
 import io.github.gokfzy.core.cell.Cell;
 import io.github.gokfzy.core.enums.NeighborhoodType;
-import io.github.gokfzy.run.Run;
+import io.github.gokfzy.core.run.Run;
 
 public class lifeGameRun extends Run<lifeGameData> {
     public lifeGameRun(Memory<lifeGameData> memory) { super(memory); }

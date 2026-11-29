@@ -14,6 +14,7 @@ import io.github.gokfzy.core.cell.attribute.Pos;
 public record Cell<D extends Data<D>>(Pos pos, D data) {
     /**
      * Returns a new Cell object.
+     * @since 1.0.0
      * @param pos A <code>Pos</code>.
      * @param data A <code>Data</code>.
      * @param <D> Classes that implement Data should be consistent with the other "&lt;D&gt;".

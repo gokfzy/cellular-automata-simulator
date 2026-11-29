@@ -7,5 +7,5 @@ module io.github.gokfzy.gui {
     exports io.github.gokfzy.core.cell;
     exports io.github.gokfzy.core.cell.attribute;
     exports io.github.gokfzy.core.enums;
-    exports io.github.gokfzy.run;
+    exports io.github.gokfzy.core.run;
 }
