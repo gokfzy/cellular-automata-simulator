@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 This is a 2D cellular automation simulator library.
+<img width="886" height="693" alt="img1" src="https://github.com/user-attachments/assets/36d40485-c6d1-49ac-ab26-c43bccb5612c" />
 
 ## Table of Contents
 
@@ -10,7 +11,7 @@ This is a 2D cellular automation simulator library.
 - [Installation](#installation)
 - [Example](#example)
 - [A brief overview of classes](#a-brief-overview-of-classes)
-- [Building from Source](#building-from-Source)
+- [Building from Source](#building-from-source)
 
 ## Requirements
 
@@ -27,18 +28,18 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.github.gokfzy</groupId>
     <artifactId>cellular-automata-simulator</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'io.github.gokfzy:cellular-automata-simulator:1.0.0'
+implementation 'io.github.gokfzy:cellular-automata-simulator:1.0.1'
 ```
 
 ## Example
-For further details, see [Example](docs/EXAMPLE.md)
+For further details, see [Example](docs/EXAMPLE.md).
 
 ## A brief overview of classes
 ### Core
