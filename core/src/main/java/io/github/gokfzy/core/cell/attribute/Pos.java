@@ -36,9 +36,7 @@ public record Pos(BigInteger x, BigInteger y) {
      * @return A new Pos object with a modified y-coordinate.
      * @since 1.0.0
      */
-    public Pos addY(BigInteger y) {
-        return Pos.of(x, this.y.add(y));
-    }
+    public Pos addY(BigInteger y) { return Pos.of(x, this.y.add(y)); }
 
     /**
      * Returns a list of the coordinates of other cells within the specified <code>NeighborhoodType</code>.
