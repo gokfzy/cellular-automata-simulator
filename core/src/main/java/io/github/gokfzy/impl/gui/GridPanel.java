@@ -78,7 +78,6 @@ public class GridPanel extends JPanel {
         viewFracX = nx - ix;
         if (ix != 0) viewOriginCol = viewOriginCol.add(BigInteger.valueOf(ix));
 
-        // Y轴翻转：向上拖动使视口上移（看到更大行号）
         double ny = viewFracY - deltaY;
         long iy = (long) Math.floor(ny);
         viewFracY = ny - iy;
@@ -141,7 +140,6 @@ public class GridPanel extends JPanel {
     }
 
     private long maxLocalCol() { return (long) Math.floor(viewFracX + getWidth()  / scale); }
-    // 翻转后：屏幕顶端对应行 viewOriginRow，向下显示 viewOriginRow - i
     private long maxRowOffset() { return (long) Math.floor(getHeight() / scale - viewFracY); }
 
     private void drawGrid(Graphics2D g2) {
@@ -187,7 +185,6 @@ public class GridPanel extends JPanel {
 
         boolean xAxisVisible = false;
         double xAxisScreenY = 0;
-        // 数学 y = 0 的屏幕位置
         double y = (viewOriginRow.doubleValue() + viewFracY) * scale;
         if (y >= 0 && y <= h) { xAxisVisible = true; xAxisScreenY = y; }
         boolean yAxisVisible = false;
@@ -246,7 +243,6 @@ public class GridPanel extends JPanel {
         if (yV) {
             long maxRow = maxRowOffset();
             for (long i = 0; i <= maxRow; i++) {
-                // 翻转：屏幕向下是行号递减方向
                 BigInteger row = viewOriginRow.subtract(BigInteger.valueOf(i));
                 if (row.signum() == 0) continue;
                 int y = (int) Math.round((viewFracY + i) * scale);
